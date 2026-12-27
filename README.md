@@ -1,6 +1,6 @@
 # SQL-Guard Agentic Hub (Open Agentic Web MVP 0.3)
 
-An open, zero-backend **2-Node Federated Agentic Website** implementing the [Cognizant Open Agentic Web MVP 0.3 Specification](https://github.com/cognizant-ai-labs/agentic-web). Built for Autonomous Operations (2027–2028), it enables browser agents and database engineers to discover, inspect, and invoke a multi-agent SQL performance, `EXPLAIN ANALYZE` diagnostics, B-Tree TCO modeling, PII security audit, and zero-downtime DDL migration pipeline directly in the browser.
+An open, zero-backend **2-Node Federated Agentic Website** implementing the [Cognizant Open Agentic Web MVP 0.3 Specification](https://github.com/cognizant-ai-labs/agentic-web). Built for Autonomous Operations, it enables browser agents and database engineers to discover, inspect, and invoke a multi-agent SQL performance, `EXPLAIN ANALYZE` diagnostics, B-Tree TCO modeling, PII security audit, and zero-downtime DDL migration pipeline directly in the browser.
 
 ## Live Agentic Website
 - **URL:** `https://kubatbekovuson57-cmd.github.io/agentic-sql-guard/`
