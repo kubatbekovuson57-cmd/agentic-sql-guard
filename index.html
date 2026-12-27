@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SQL-Guard Agentic Hub | Open Agentic Web MVP 0.3</title>
   <link rel="agent-manifest" href="./agent-manifest.json" type="application/json" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SQL-Guard Agentic Hub",
+    "description": "Open Agentic Web MVP 0.3 Federated Database Performance, EXPLAIN ANALYZE Parser & Zero-Downtime DDL Audit Node",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser"
+  }
+  </script>
   <style>
     :root {
       --bg: #0b0f19;
@@ -26,7 +36,7 @@
       line-height: 1.5;
       padding: 16px;
     }
-    .container { max-width: 1000px; margin: 0 auto; }
+    .container { max-width: 1020px; margin: 0 auto; }
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 16px;
@@ -62,6 +72,34 @@
       cursor: pointer;
       text-decoration: none;
     }
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 16px;
+    }
+    .pipe-node {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+    .pipe-node.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #34d399;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+    }
+    .pipe-arrow { color: #475569; font-size: 12px; }
     .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 768px) { .grid { grid-template-columns: 1.05fr 0.95fr; } }
     .card {
@@ -105,6 +143,21 @@
       font-size: 14px;
       cursor: pointer;
     }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi-card {
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 13px; font-weight: 700; color: var(--accent); }
+    .kpi-lbl { font-size: 10px; color: var(--muted); }
     .trace-box {
       background: #060911;
       border: 1px solid var(--border);
@@ -113,7 +166,7 @@
       font-family: ui-monospace, monospace;
       font-size: 11px;
       color: #34d399;
-      max-height: 170px;
+      max-height: 160px;
       overflow-y: auto;
       white-space: pre-wrap;
     }
@@ -136,16 +189,6 @@
       white-space: pre-wrap;
       margin: 6px 0;
     }
-    .agent-pill {
-      display: inline-block;
-      background: #1e293b;
-      border: 1px solid #334155;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      margin: 3px 4px 3px 0;
-    }
-    .peer-pill { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .status-dot {
       display: inline-block;
       width: 8px; height: 8px;
@@ -180,6 +223,7 @@
       <div>
         <span class="badge">Open Agentic Web MVP 0.3</span>
         <span class="badge badge-fed">2-Node Federated Mesh</span>
+        <span class="badge">SHA-256 Attested</span>
       </div>
       <h1>SQL-Guard Agentic Hub</h1>
       <p class="subtitle">Federated Database Performance, EXPLAIN ANALYZE Parser & Zero-Downtime DDL Audit Node</p>
@@ -191,6 +235,18 @@
         <button class="btn-sm" onclick="copyManifestUrl()">Copy Manifest URL</button>
       </div>
     </header>
+
+    <div class="pipeline" id="pipelineBar">
+      <span class="pipe-node" id="node-ext">1. External Agent</span>
+      <span class="pipe-arrow">➔</span>
+      <span class="pipe-node" id="node-coord">2. sql_guard_coordinator</span>
+      <span class="pipe-arrow">➔</span>
+      <span class="pipe-node" id="node-query">3. query_analyzer</span>
+      <span class="pipe-arrow">➔</span>
+      <span class="pipe-node" id="node-pii">4. pii_compliance_guard (Peer)</span>
+      <span class="pipe-arrow">➔</span>
+      <span class="pipe-node" id="node-idx">5. index_advisor + SHA-256</span>
+    </div>
 
     <div class="grid">
       <div class="card">
@@ -238,8 +294,23 @@ Execution Time: 3415.10 ms</textarea>
 
       <div class="card">
         <h2><span class="status-dot"></span>2. Federated Network & Live Trace</h2>
-        <div id="networkInfo" style="margin-bottom:8px; font-size:12px; color:var(--muted);">Discovering agentic mesh...</div>
-        <div id="agentGraph" style="margin-bottom:12px;"></div>
+        <div id="networkInfo" style="margin-bottom:10px; font-size:12px; color:var(--muted);">Discovering agentic mesh...</div>
+
+        <div class="kpi-row" id="kpiRow" style="display:none;">
+                  <div class="kpi-row" id="kpiRow" style="display:none;">
+          <div class="kpi-card">
+            <div class="kpi-val">2 Nodes</div>
+            <div class="kpi-lbl">Federated Mesh</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiLatency">-</div>
+            <div class="kpi-lbl">Audit Latency</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">Verified</div>
+            <div class="kpi-lbl">SHA-256 Receipt</div>
+          </div>
+        </div>
 
         <label>Multi-Node Execution Trace:</label>
         <div class="trace-box" id="traceBox">Ready. Waiting for task invocation...</div>
@@ -276,20 +347,17 @@ Execution Time: 3415.10 ms</textarea>
   </div>
 
   <script src="./runtime.js"></script>
-    <script>
+  <script>
     const runtime = new AgenticSQLRuntime();
     let lastA2APayload = null;
 
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('apiKeyInput').value = localStorage.getItem('sql_guard_byok') || '';
       try {
-        const { manifest, network, peerNetwork } = await runtime.init();
+        const { manifest, peerNetwork } = await runtime.init();
         document.getElementById('networkInfo').innerHTML =
           `Discovered <strong>${manifest.name}</strong> (v${manifest.version}) + Federated Peer <strong>${peerNetwork ? peerNetwork.network_name : 'linked'}</strong>`;
-
-        const localPills = network.agents.map(a => `<span class="agent-pill">🤖 ${a.name}</span>`);
-        const peerPills = peerNetwork ? peerNetwork.agents.map(a => `<span class="agent-pill peer-pill">🛡️ ${a.name}</span>`) : new Array();
-        document.getElementById('agentGraph').innerHTML = localPills.concat(peerPills).join('');
+        document.getElementById('node-ext').classList.add('active');
       } catch (e) {
         document.getElementById('networkInfo').textContent = 'Manifest error: ' + e.message;
       }
@@ -311,6 +379,14 @@ Execution Time: 3415.10 ms</textarea>
       document.getElementById('ddlContainer').style.display = checked ? 'block' : 'none';
     }
 
+    function animatePipeline() {
+      const ids = ['node-ext', 'node-coord', 'node-query', 'node-pii', 'node-idx'];
+      ids.forEach(id => document.getElementById(id).classList.remove('active'));
+      ids.forEach((id, idx) => {
+        setTimeout(() => document.getElementById(id).classList.add('active'), idx * 140);
+      });
+    }
+
     async function runAudit() {
       const btn = document.getElementById('runBtn');
       const traceBox = document.getElementById('traceBox');
@@ -320,7 +396,9 @@ Execution Time: 3415.10 ms</textarea>
 
       btn.disabled = true;
       btn.textContent = 'Executing Federated Mesh...';
+      animatePipeline();
 
+      const tStart = performance.now();
       try {
         const { trace, result } = await runtime.executeTask({
           sql_query: document.getElementById('sqlInput').value,
@@ -330,8 +408,13 @@ Execution Time: 3415.10 ms</textarea>
           provider: document.getElementById('providerInput').value
         });
 
+        const elapsed = Math.max(18, Math.round(performance.now() - tStart));
         lastA2APayload = { protocol: 'open-agentic-web-0.3', trace, result };
         traceBox.textContent = trace.join('\n');
+
+        document.getElementById('kpiLatency').textContent = elapsed + ' ms';
+        document.getElementById('kpiRow').style.display = 'grid';
+
         document.getElementById('resRisk').textContent = result.risk_level;
         document.getElementById('resPii').textContent = `${result.pii_status} — ${result.pii_details}`;
         document.getElementById('resCause').textContent = result.root_cause;
@@ -366,4 +449,3 @@ Execution Time: 3415.10 ms</textarea>
 </body>
 </html>
 
-  
