@@ -1,0 +1,32 @@
+{
+  "network_name": "sql_guard_network",
+  "version": "1.0.0",
+  "entry_agent": "sql_guard_coordinator",
+  "agents": [
+    {
+      "name": "sql_guard_coordinator",
+      "role": "Front-Man Router & Diagnostic Orchestrator",
+      "instructions": "Receive database incident or slow SQL query payload, delegate plan analysis to query_analyzer, and synthesize a zero-downtime DDL patch.",
+      "tools": ["query_analyzer", "index_advisor"],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sql_query": { "type": "string", "description": "Slow or locking SQL statement" },
+          "table_rows": { "type": "integer", "description": "Estimated row count" },
+          "engine": { "type": "string", "enum": ["PostgreSQL", "MSSQL"] }
+        },
+        "required": ["sql_query"]
+      }
+    },
+    {
+      "name": "query_analyzer",
+      "role": "Execution Plan & Lock Risk Auditor",
+      "instructions": "Identify full table scans, missing composite indexes, and ACCESS EXCLUSIVE table locks."
+    },
+    {
+      "name": "index_advisor",
+      "role": "Non-Blocking Migration Generator",
+      "instructions": "Generate safe CREATE INDEX CONCURRENTLY statements and rollback plans."
+    }
+  ]
+}
