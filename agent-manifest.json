@@ -4,6 +4,8 @@
   "description": "Autonomous Database Performance & Safe Migration Agentic Website supporting Neuro SAN / A2A discovery.",
   "url": "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard/",
   "front_man": "sql_guard_coordinator",
+  "hocon": "./sql_guard.network.json",
+  "peer_policy": "open",
   "network": {
     "format": "json",
     "url": "./sql_guard.network.json"
