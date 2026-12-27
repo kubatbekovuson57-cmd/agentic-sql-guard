@@ -24,6 +24,7 @@
       "tools": [
         "query_analyzer",
         "index_advisor",
+        "website_run_sql_audit",
         "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard/sql_security_federated_node"
       ]
     },
