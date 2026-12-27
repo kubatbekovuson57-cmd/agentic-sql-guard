@@ -276,33 +276,94 @@ Execution Time: 3415.10 ms</textarea>
   </div>
 
   <script src="./runtime.js"></script>
-  <script>
+    <script>
     const runtime = new AgenticSQLRuntime();
     let lastA2APayload = null;
 
-document.getElementById('resPii').textContent = ${result.pii_status} — ${result.pii_details};
-document.getElementById('resCause').textContent = result.root_cause;
-document.getElementById('resPatch').textContent = result.safe_ddl_patch;
-document.getElementById('resSpeed').textContent = result.estimated_speedup;
-document.getElementById('resRollback').textContent = result.rollback_sql;
-document.getElementById('resReceipt').textContent = result.sha256_receipt;
-document.getElementById('hitlCheck').checked = !result.requires_confirmation;
-toggleDDL();
-resultBox.style.display = 'block';
-} catch (err) {
-traceBox.textContent += '\n[ERROR] ' + err.message;
-} finally {
-btn.disabled = false;
-btn.textContent = 'Invoke Federated Agent Mesh';
-}
-}
-function copyManifestUrl() {
-const url = new URL('./agent-manifest.json', window.location.href).href;
-navigator.clipboard.writeText(url);
-alert('Copied Manifest URL: ' + url);
-}
-function copyA2AJson() {
-if (!lastA2APayload) return;
-navigator.clipboard.writeText(JSON.stringify(lastA2APayload, null, 2));
-alert('Copied A2A JSON Response with SHA-256 Audit Receipt!');
-}
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('apiKeyInput').value = localStorage.getItem('sql_guard_byok') || '';
+      try {
+        const { manifest, network, peerNetwork } = await runtime.init();
+        document.getElementById('networkInfo').innerHTML =
+          `Discovered <strong>${manifest.name}</strong> (v${manifest.version}) + Federated Peer <strong>${peerNetwork ? peerNetwork.network_name : 'linked'}</strong>`;
+
+        const localPills = network.agents.map(a => `<span class="agent-pill">🤖 ${a.name}</span>`);
+        const peerPills = peerNetwork ? peerNetwork.agents.map(a => `<span class="agent-pill peer-pill">🛡️ ${a.name}</span>`) : new Array();
+        document.getElementById('agentGraph').innerHTML = localPills.concat(peerPills).join('');
+      } catch (e) {
+        document.getElementById('networkInfo').textContent = 'Manifest error: ' + e.message;
+      }
+    });
+
+    function setPreset(type) {
+      const sqlEl = document.getElementById('sqlInput');
+      if (type === 'explain') {
+        sqlEl.value = `Seq Scan on orders  (cost=0.00..485920.12 rows=1250 width=128) (actual time=1840.22..3412.85 rows=1180 loops=1)\n  Filter: ((customer_id = 84920) AND (status = 'PENDING'))\n  Rows Removed by Filter: 12498820\n  Buffers: shared hit=1240 read=184200\nPlanning Time: 0.45 ms\nExecution Time: 3415.10 ms`;
+      } else if (type === 'lock') {
+        sqlEl.value = 'CREATE INDEX idx_orders_customer ON orders (customer_id, created_at);';
+      } else {
+        sqlEl.value = "SELECT id, email, phone, passport_number FROM users WHERE status = 'ACTIVE';";
+      }
+    }
+
+    function toggleDDL() {
+      const checked = document.getElementById('hitlCheck').checked;
+      document.getElementById('ddlContainer').style.display = checked ? 'block' : 'none';
+    }
+
+    async function runAudit() {
+      const btn = document.getElementById('runBtn');
+      const traceBox = document.getElementById('traceBox');
+      const resultBox = document.getElementById('resultBox');
+      const apiKey = document.getElementById('apiKeyInput').value;
+      localStorage.setItem('sql_guard_byok', apiKey);
+
+      btn.disabled = true;
+      btn.textContent = 'Executing Federated Mesh...';
+
+      try {
+        const { trace, result } = await runtime.executeTask({
+          sql_query: document.getElementById('sqlInput').value,
+          engine: document.getElementById('engineInput').value,
+          table_rows: parseInt(document.getElementById('rowsInput').value || '1000000', 10),
+          apiKey,
+          provider: document.getElementById('providerInput').value
+        });
+
+        lastA2APayload = { protocol: 'open-agentic-web-0.3', trace, result };
+        traceBox.textContent = trace.join('\n');
+        document.getElementById('resRisk').textContent = result.risk_level;
+        document.getElementById('resPii').textContent = `${result.pii_status} — ${result.pii_details}`;
+        document.getElementById('resCause').textContent = result.root_cause;
+        document.getElementById('resPatch').textContent = result.safe_ddl_patch;
+        document.getElementById('resSpeed').textContent = result.estimated_speedup;
+        document.getElementById('resRollback').textContent = result.rollback_sql;
+        document.getElementById('resReceipt').textContent = result.sha256_receipt;
+
+        document.getElementById('hitlCheck').checked = !result.requires_confirmation;
+        toggleDDL();
+        resultBox.style.display = 'block';
+      } catch (err) {
+        traceBox.textContent += '\n[ERROR] ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Invoke Federated Agent Mesh';
+      }
+    }
+
+    function copyManifestUrl() {
+      const url = new URL('./agent-manifest.json', window.location.href).href;
+      navigator.clipboard.writeText(url);
+      alert('Copied Manifest URL: ' + url);
+    }
+
+    function copyA2AJson() {
+      if (!lastA2APayload) return;
+      navigator.clipboard.writeText(JSON.stringify(lastA2APayload, null, 2));
+      alert('Copied A2A JSON Response with SHA-256 Audit Receipt!');
+    }
+  </script>
+</body>
+</html>
+
+  
