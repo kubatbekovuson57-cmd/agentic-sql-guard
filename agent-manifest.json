@@ -2,7 +2,7 @@
   "version": "0.3",
   "name": "SQL-Guard Agentic Hub",
   "description": "Autonomous Database Performance & Safe Migration Agentic Website supporting Neuro SAN / A2A discovery.",
-  "url": "ВСТАВЬТЕ_АДРЕС_САЙТА",
+  "url": "https://github.io",
   "front_man": "sql_guard_coordinator",
   "network": {
     "format": "json",
