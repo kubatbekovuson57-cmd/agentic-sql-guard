@@ -82,7 +82,7 @@ class AgenticSQLRuntime {
     const prompt = `You are ${this.network.entry_agent} orchestrating query_analyzer and index_advisor. Audit this ${engine} SQL on ${rows} rows: "${sql}". Return strictly valid JSON with keys: risk_level, root_cause, safe_ddl_patch, estimated_speedup, rollback_sql.`;
 
     if (provider === 'openai') {
-      const res = await fetch('https://openai.com', {
+      const res = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
         body: JSON.stringify({
@@ -96,7 +96,7 @@ class AgenticSQLRuntime {
       return JSON.parse(data.choices[0].message.content);
     }
 
-    const url = `https://googleapis.com{encodeURIComponent(apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
