@@ -1,20 +1,24 @@
 # SQL-Guard Agentic Hub (Open Agentic Web MVP 0.3)
 
-An open, zero-backend **Agentic Website** implementing the [Cognizant Open Agentic Web MVP 0.3 Specification](https://github.com). It enables autonomous AI agents and database engineers to discover, inspect, and invoke a multi-agent SQL performance and zero-downtime DDL migration pipeline directly in the browser.
+An open, zero-backend **2-Node Federated Agentic Website** implementing the [Cognizant Open Agentic Web MVP 0.3 Specification](https://github.com). It enables autonomous AI agents and database engineers to discover, inspect, and invoke a multi-agent SQL performance, `EXPLAIN ANALYZE` diagnostics, PII security audit, and zero-downtime DDL migration pipeline directly in the browser.
 
 ## Live Agentic Website
-- **URL:** `https://kubatbekovuson57-cmd.github.io/agentic-sql-guard/`
+- **URL:** `https://kubatbekovuson57-cmd.github.io/agentic-sql-guard`
 - **Agent Manifest:** `./agent-manifest.json`
-- **Agent Network Graph:** `./sql_guard.network.json`
-- **Network Links:** `./links.json`
+- **Primary Performance Network:** `./sql_guard.network.json`
+- **Federated Security Peer Network:** `./security_audit.network.json`
+- **Federation Routing Links:** `./links.json`
 
-## Architecture & Multi-Agent Graph
-1. **`sql_guard_coordinator` (Front-Man):** Validates incoming SQL payloads, target engine (`PostgreSQL` / `MSSQL`), and row volume, orchestrating downstream diagnostic agents.
-2. **`query_analyzer`:** Audits execution plan risks, full table scans (`Seq Scan`), leading wildcard searches, and `ACCESS EXCLUSIVE` table locks.
-3. **`index_advisor`:** Generates non-blocking production DDL patches (`CREATE INDEX CONCURRENTLY` / `WITH (ONLINE = ON)`) and safe rollback statements.
+## 2-Node Federated Architecture
+1. **Primary Node (`sql_guard_network`):**
+   - **`sql_guard_coordinator` (Front-Man):** Validates incoming SQL queries or `EXPLAIN (ANALYZE, BUFFERS)` execution plans, orchestrating downstream agents across federated nodes.
+   - **`query_analyzer`:** Parses PostgreSQL/MSSQL execution metrics (`Seq Scan`, `Rows Removed by Filter`, `Buffers: shared read`) and detects table-locking risks (`ACCESS EXCLUSIVE` / `SHARE` locks).
+   - **`index_advisor`:** Synthesizes non-blocking DDL patches (`CREATE INDEX CONCURRENTLY` / `WITH (ONLINE = ON)`) and safe rollback scripts.
+2. **Federated Security Peer (`sql_security_federated_node` via `links.json`):**
+   - **`pii_compliance_guard` & `pii_scanner`:** Audits queries and schemas for unmasked personal data exposure (`email`, `phone`, `passport`, `inn`, `salary`).
+   - **`audit_receipt_signer`:** Generates a tamper-evident **Web Crypto SHA-256 Audit Receipt** for machine-readable A2A verification.
 
-## Key Compliance Features (MVP 0.3)
-- **Zero-Backend Static Hosting:** Deployed via GitHub Pages with native CORS support for external agent discovery.
-- **Pluggable Inference (BYOK):** Supports client-side Bring Your Own Key (stored strictly in `localStorage`) alongside a deterministic Sandbox Mode for instant zero-config testing.
-- **Reusable Open Template:** Fork this repository, update `agent-manifest.json` and `*.network.json`, and deploy any domain-specific agentic node in minutes.
-
+## Safety, Privacy & Compliance (MVP 0.3)
+- **Human-in-the-Loop Confirmation Gate:** Locks destructive or production-impacting DDL and rollback scripts until explicitly reviewed and confirmed by a human operator.
+- **Zero-Backend Static Hosting:** Deployed on GitHub Pages with native CORS support for external browser agents (including Mozilla Otari).
+- **Pluggable Inference (BYOK + Deterministic Sandbox):** Supports client-side Bring Your Own Key for Gemini and OpenAI (stored strictly in `localStorage`) alongside a zero-key Cost-Based & `EXPLAIN ANALYZE` engine.
