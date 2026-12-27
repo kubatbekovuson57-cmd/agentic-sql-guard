@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL-Guard Agentic Hub | Open Agentic Web MVP 0.3</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" type="application/json" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #243049;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 4px 0 8px; font-size: 24px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+    .manifest-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-sm {
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: 1.1fr 0.9fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    select, input, textarea {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .preset-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--accent);
+      color: #0b0f19;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .trace-box {
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      color: #34d399;
+      max-height: 160px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .result-block {
+      margin-top: 12px;
+      background: #090d16;
+      border-left: 3px solid var(--accent);
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .code-out {
+      background: #060911;
+      padding: 10px;
+      border-radius: 6px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      color: #fbbf24;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 6px 0;
+    }
+    .agent-pill {
+      display: inline-block;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin: 3px 4px 3px 0;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Open Agentic Web MVP 0.3 Compliant</div>
+      <h1>SQL-Guard Agentic Hub</h1>
+      <p class="subtitle">Decentralized Database Incident & Zero-Downtime DDL Audit Node for Autonomous Agents</p>
+      <div class="manifest-bar">
+        <a class="btn-sm" href="./agent-manifest.json" target="_blank">agent-manifest.json</a>
+        <a class="btn-sm" href="./sql_guard.network.json" target="_blank">sql_guard.network.json</a>
+        <a class="btn-sm" href="./links.json" target="_blank">links.json</a>
+        <button class="btn-sm" onclick="copyManifestUrl()">Copy Manifest URL</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Agentic Diagnostic Console</h2>
+        <label>Load Production Incident Preset:</label>
+        <div class="presets">
+          <button class="preset-btn" onclick="setPreset('lock')">Blocking CREATE INDEX</button>
+          <button class="preset-btn" onclick="setPreset('wildcard')">Slow LIKE '%...' Scan</button>
+          <button class="preset-btn" onclick="setPreset('select')">Heavy SELECT * Join</button>
+        </div>
+
+        <label>SQL Statement Payload:</label>
+        <textarea id="sqlInput">CREATE INDEX idx_orders_customer ON orders (customer_id, created_at);</textarea>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label>Database Engine:</label>
+            <select id="engineInput">
+              <option value="PostgreSQL">PostgreSQL</option>
+              <option value="MSSQL">MS SQL Server</option>
+            </select>
+          </div>
+          <div>
+            <label>Table Row Count:</label>
+            <input type="number" id="rowsInput" value="12500000" />
+          </div>
+        </div>
+
+        <label>Pluggable Inference (Optional BYOK — stays in your browser):</label>
+        <div style="display:grid; grid-template-columns:110px 1fr; gap:8px;">
+          <select id="providerInput">
+            <option value="gemini">Gemini</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <input type="password" id="apiKeyInput" placeholder="Leave empty for Instant Sandbox Mode" />
+        </div>
+
+        <button class="btn-primary" id="runBtn" onclick="runAudit()">Invoke sql_guard_coordinator</button>
+      </div>
+
+      <div class="card">
+        <h2><span><span class="status-dot"></span>2. Agent Network & Live Trace</span></h2>
+        <div id="networkInfo" style="margin-bottom:10px; font-size:12px; color:var(--muted);">Loading agent-manifest.json...</div>
+        <div id="agentGraph" style="margin-bottom:12px;"></div>
+
+        <label>Agent-to-Agent Execution Trace:</label>
+        <div class="trace-box" id="traceBox">Ready. Waiting for task invocation...</div>
+
+        <div class="result-block" id="resultBox" style="display:none;">
+          <div><strong>Risk Level:</strong> <span id="resRisk" style="color:#f87171;"></span></div>
+          <div style="margin-top:6px;"><strong>Root Cause:</strong> <span id="resCause"></span></div>
+          <div style="margin-top:8px;"><strong>Zero-Downtime DDL Patch:</strong></div>
+          <div class="code-out" id="resPatch"></div>
+          <div><strong>Estimated Speedup:</strong> <span id="resSpeed" style="color:#34d399;"></span></div>
+          <div style="margin-top:6px;"><strong>Safe Rollback:</strong></div>
+          <div class="code-out" id="resRollback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./runtime.js"></script>
+  <script>
+    const runtime = new AgenticSQLRuntime();
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const savedKey = localStorage.getItem('sql_guard_byok') || '';
+      document.getElementById('apiKeyInput').value = savedKey;
+      try {
+        const { manifest, network } = await runtime.init();
+        document.getElementById('networkInfo').innerHTML =
+          `Discovered <strong>${manifest.name}</strong> (Spec v${manifest.version}) | Entry: <code>${manifest.front_man}</code>`;
+        document.getElementById('agentGraph').innerHTML = network.agents
+          .map(a => `<span class="agent-pill">🤖 ${a.name}</span>`)
+          .join('');
+      } catch (e) {
+        document.getElementById('networkInfo').textContent = 'Error loading manifest: ' + e.message;
+      }
+    });
+
+    function setPreset(type) {
+      const sqlEl = document.getElementById('sqlInput');
+      if (type === 'lock') {
+        sqlEl.value = 'CREATE INDEX idx_orders_customer ON orders (customer_id, created_at);';
+      } else if (type === 'wildcard') {
+        sqlEl.value = "SELECT id, email, status FROM audit_logs WHERE payload LIKE '%timeout_error%';";
+      } else {
+        sqlEl.value = 'SELECT * FROM transactions t JOIN users u ON t.user_id = u.id WHERE t.status = \'PENDING\';';
+      }
+    }
+
+    async function runAudit() {
+      const btn = document.getElementById('runBtn');
+      const traceBox = document.getElementById('traceBox');
+      const resultBox = document.getElementById('resultBox');
+      const apiKey = document.getElementById('apiKeyInput').value;
+      localStorage.setItem('sql_guard_byok', apiKey);
+
+      btn.disabled = true;
+      btn.textContent = 'Executing Agent Graph...';
+      traceBox.textContent = 'Initializing A2A discovery...';
+
+      try {
+        const { trace, result } = await runtime.executeTask({
+          sql_query: document.getElementById('sqlInput').value,
+          engine: document.getElementById('engineInput').value,
+          table_rows: parseInt(document.getElementById('rowsInput').value || '1000000', 10),
+        const { trace, result } = await runtime.executeTask({
+          sql_query: document.getElementById('sqlInput').value,
+          engine: document.getElementById('engineInput').value,
+          table_rows: parseInt(document.getElementById('rowsInput').value || '1000000', 10),
+          apiKey,
+          provider: document.getElementById('providerInput').value
+        });
+
+        traceBox.textContent = trace.join('\n');
+        document.getElementById('resRisk').textContent = result.risk_level;
+        document.getElementById('resCause').textContent = result.root_cause;
+        document.getElementById('resPatch').textContent = result.safe_ddl_patch;
+        document.getElementById('resSpeed').textContent = result.estimated_speedup;
+        document.getElementById('resRollback').textContent = result.rollback_sql;
+        resultBox.style.display = 'block';
+      } catch (err) {
+        traceBox.textContent += '\n[ERROR] ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Invoke sql_guard_coordinator';
+      }
+    }
+
+    function copyManifestUrl() {
+      const url = new URL('./agent-manifest.json', window.location.href).href;
+      navigator.clipboard.writeText(url);
+      alert('Copied Manifest URL: ' + url);
+    }
+  </script>
+</body>
+</html>
