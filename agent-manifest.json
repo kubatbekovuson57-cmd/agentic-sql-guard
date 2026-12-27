@@ -2,7 +2,7 @@
   "version": "0.3",
   "name": "SQL-Guard Agentic Hub",
   "description": "Autonomous Database Performance & Safe Migration Agentic Website supporting Neuro SAN / A2A discovery.",
-  "url": "https://github.io",
+  "url": "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard/",
   "front_man": "sql_guard_coordinator",
   "network": {
     "format": "json",
