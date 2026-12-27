@@ -1,4 +1,10 @@
 {
   "version": 1,
-  "networks": {}
+  "networks": {
+    "sql_security_federated_node": {
+      "url": "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard/security_audit.network.json",
+      "relation": "federated_peer",
+      "description": "Federated PII compliance and cryptographic audit peer node"
+    }
+  }
 }
