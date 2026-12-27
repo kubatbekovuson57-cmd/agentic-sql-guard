@@ -280,11 +280,7 @@
       btn.textContent = 'Executing Agent Graph...';
       traceBox.textContent = 'Initializing A2A discovery...';
 
-      try {
-        const { trace, result } = await runtime.executeTask({
-          sql_query: document.getElementById('sqlInput').value,
-          engine: document.getElementById('engineInput').value,
-          table_rows: parseInt(document.getElementById('rowsInput').value || '1000000', 10),
+            try {
         const { trace, result } = await runtime.executeTask({
           sql_query: document.getElementById('sqlInput').value,
           engine: document.getElementById('engineInput').value,
@@ -316,3 +312,4 @@
   </script>
 </body>
 </html>
+
