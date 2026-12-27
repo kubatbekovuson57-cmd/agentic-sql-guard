@@ -1,15 +1,33 @@
 {
   "version": "0.3",
+  "brand": "SQL-Guard Agentic Hub",
   "name": "SQL-Guard Agentic Hub",
-  "description": "Autonomous Database Performance & Safe Migration Agentic Website supporting Neuro SAN / A2A discovery.",
-  "url": "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard/",
+  "spec_profile": "worldwide-agentic-web-mvp-0.3",
+  "description": "2-node federated Open Agentic Web hub that parses PostgreSQL/MSSQL EXPLAIN ANALYZE plans, models B-Tree storage & write amplification ROI, audits PII leaks, and synthesizes zero-downtime DDL patches with SHA-256 receipts.",
+  "url": "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard",
   "front_man": "sql_guard_coordinator",
   "hocon": "./sql_guard.network.json",
   "networks": [
     {
       "name": "sql_guard_network",
       "front_man": "sql_guard_coordinator",
-      "hocon": "./sql_guard.network.json"
+      "hocon": "./sql_guard.network.json",
+      "description": "Autonomous SQL performance audit, EXPLAIN (ANALYZE, BUFFERS) parser, B-Tree TCO calculator, and zero-downtime DDL migration generator.",
+      "tags": [
+        "agentified-website",
+        "database-performance",
+        "postgresql",
+        "explain-analyze",
+        "btree-tco-simulator",
+        "zero-downtime-ddl",
+        "pii-compliance",
+        "human-in-the-loop"
+      ],
+      "sample_queries": [
+        "Audit a PostgreSQL Seq Scan on orders (12.5M rows, 184,200 disk reads), calculate B-Tree disk size and write overhead, and generate a safe CREATE INDEX CONCURRENTLY patch.",
+        "Check if CREATE INDEX idx_orders_customer on 10M rows will cause an ACCESS EXCLUSIVE lock outage.",
+        "Scan SELECT id, email, phone, passport_number FROM users for PII exposure and issue a SHA-256 audit receipt."
+      ]
     }
   ],
   "actions": {
@@ -18,8 +36,13 @@
   "llm_router": {
     "byok_router": "https://googleapis.com"
   },
+  "allowed_peers": [
+    "https://worldwideagenticweb.org",
+    "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard"
+  ],
   "peer_policy": {
-    "mode": "open"
+    "mode": "open",
+    "note": "Enforces Human-in-the-Loop confirmation before unlocking production DDL, pre-flight lock checks, and rollback scripts."
   },
   "links": "./links.json",
   "capabilities": {
