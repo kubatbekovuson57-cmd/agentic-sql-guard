@@ -216,7 +216,7 @@ Execution Time: 3415.10 ms</textarea>
     } else if (type === 'n1') {
       document.getElementById('sqlInput').value = 'SELECT * FROM order_items WHERE order_id = ?; -- Repeated 1,420 times (Sentry Trace #992)';
       badge.textContent = 'WARNING: SENTRY N+1 STORM'; badge.classList.add('WARN');
-      document.getElementById('verdictHeadline').textContent = 'Sentry Peer detected 1,420 N+1 queries. Replaced with single batched JOIN (-47% tokens).';
+      document.getElementById('verdictHeadline').textContent = 'Sentry Peer detected 1,420 N+1 queries. Replaced with single batched JOIN (-62% tokens).';
       document.getElementById('beforeLabel').textContent = '1,890 ms (1,420 round-trips)';
       document.getElementById('afterLabel').textContent = '18 ms • 105x Faster';
       document.getElementById('afterBar').style.width = '6%';
@@ -233,7 +233,7 @@ Execution Time: 3415.10 ms</textarea>
       document.getElementById('sqlOut').textContent = '-- SAFE MASKED QUERY\nSELECT id, CONCAT(LEFT(email,2), \'***@***\') AS email_masked, \'***-***\' AS phone_masked FROM users LIMIT 500;';
       document.getElementById('hitlCheck').checked = true; togglePatch();
       if (currentMode === 'ops') speakShort('Privacy shield active. Sensitive user columns masked and attested with SHA-256.');
-        else {
+    }else {
       await runCustomSql();
     }
     setTimeout(() => { bridge.classList.remove('active'); document.getElementById('bridgeLabel').textContent = 'A2A VERIFIED • SHA-256'; }, 1400);
