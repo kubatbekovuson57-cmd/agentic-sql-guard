@@ -15,7 +15,7 @@ An open-source (MIT), zero-backend **Federated Agentic Website** implementing th
    - **B-Tree TCO & Write Amplification Simulator:** Models B-Tree disk footprint (MB/GB across 8 KB pages with `fillfactor=90%`) and `INSERT`/`UPDATE` write overhead alongside non-blocking DDL (`CREATE INDEX CONCURRENTLY` / `WITH (ONLINE = ON)`).
 2. **Federated Security & Incident Peers (`links.json`):**
    - **PII Compliance & Attestation Peer (`security_audit.network.json`):** Audits unmasked personal data exposure and seals tamper-evident **Web Crypto SHA-256 Audit Receipts**.
-   - **Partner Sentry Incident Investigator (`sentry-dba-incident-agent`):** Links to [sentry-dba-incident-agent](https://github.com/kubatbekovuson57-cmd/sentry-dba-incident-agent) for distributed `N+1` query storm resolution (`-47%` token usage, resilient batching).
+   - **Partner Sentry Incident Investigator (`sentry-dba-incident-agent`):** Links to [sentry-dba-incident-agent](https://github.com/kubatbekovuson57-cmd/sentry-dba-incident-agent) for distributed N+1 query storm resolution and zero-friction JSON compression (**-62% token usage**, 501 tokens, `SKILL.md` ready).
 3. **Autonomous Ops & Mozilla Privacy-First Controls:**
    - **Human-in-the-Loop Confirmation Gate:** Locks production DDL patches and cancels the 15-second SRE auto-escalation countdown only after explicit operator review.
    - **Interactive Guided Tour & Self-Stopping Voice:** Built-in `Guided Tour (Auto-Demo)` for live presentations and concise browser-native Web Speech briefings with Telegram/Webhook escalation.
