@@ -81,6 +81,10 @@
         <strong style="color:#38bdf8;">🔒 Hanging Tx &amp; 3.4s Seq Scan</strong><br/>
         <span style="font-size:11.5px; color:#94a3b8;">B-Tree TCO + pg_stat_activity pre-flight check</span>
       </button>
+      <button class="sc-btn" onclick="triggerScenario('pii')">
+  <strong style="color:#34d399;">🛡️ GDPR / PII Leak Firewall</strong><br/>
+  <span style="font-size:11.5px; color:#94a3b8;">Masks sensitive columns &amp; signs SHA-256 receipt</span>
+      </button>
     </div>
 
     <div class="panel">
@@ -118,7 +122,7 @@ Execution Time: 3415.10 ms</textarea>
       </div>
     </div>
     <div class="tab-pane" id="tabFed">
-      <div style="margin-bottom:8px;">Linked Partner Node: <strong>kubatbekovuson57-cmd/sentry-dba-incident-agent</strong> (v3 Resilient Batching: -47% tokens, 503 fallback)</div>
+      <div style="margin-bottom:8px;">Linked Partner Node: <strong>kubatbekovuson57-cmd/sentry-dba-incident-agent</strong> (v4 Zero-Friction JSON Adapter: -62% tokens, 503 fallback, SKILL.md)</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
         <input type="password" id="tgToken" placeholder="Optional Telegram Bot Token" />
         <input type="text" id="tgChat" placeholder="Optional Telegram Chat ID" />
@@ -219,7 +223,17 @@ Execution Time: 3415.10 ms</textarea>
       document.getElementById('sqlOut').textContent = 'SELECT o.id, i.* FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.customer_id = 84920;';
       document.getElementById('hitlCheck').checked = true; togglePatch();
       if (currentMode === 'ops') speakShort('Warning event detected: Sentry N plus 1 query storm. Ready for your command.');
-    } else {
+    } else if (type === 'pii') {
+      document.getElementById('sqlInput').value = 'SELECT id, email, phone, passport_number FROM users LIMIT 500;';
+      badge.textContent = 'SHIELDED: PII LEAK BLOCKED'; badge.classList.add('WARN');
+      document.getElementById('verdictHeadline').textContent = 'Detected 3 sensitive PII fields (email, phone, passport_number). Applied masking + SHA-256 audit seal.';
+      document.getElementById('beforeLabel').textContent = 'Unmasked PII Export Risk';
+      document.getElementById('afterLabel').textContent = 'Masked View + SHA-256 Attested';
+      document.getElementById('afterBar').style.width = '5%';
+      document.getElementById('sqlOut').textContent = '-- SAFE MASKED QUERY\nSELECT id, CONCAT(LEFT(email,2), \'***@***\') AS email_masked, \'***-***\' AS phone_masked FROM users LIMIT 500;';
+      document.getElementById('hitlCheck').checked = true; togglePatch();
+      if (currentMode === 'ops') speakShort('Privacy shield active. Sensitive user columns masked and attested with SHA-256.');
+        else {
       await runCustomSql();
     }
     setTimeout(() => { bridge.classList.remove('active'); document.getElementById('bridgeLabel').textContent = 'A2A VERIFIED • SHA-256'; }, 1400);
