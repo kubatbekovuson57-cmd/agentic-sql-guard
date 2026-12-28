@@ -1,10 +1,13 @@
 {
-  "version": 1,
+  "version": "0.3",
   "networks": {
     "sql_security_federated_node": {
-      "url": "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard/security_audit.network.json",
-      "relation": "federated_peer",
-      "description": "Federated PII compliance and cryptographic audit peer node"
+      "url": "https://github.com/kubatbekovuson57-cmd/sentry-dba-incident-agent",
+      "description": "Federated PII compliance & SHA-256 receipt attestation node."
+    },
+    "sentry_incident_investigator": {
+      "url": "https://github.com/kubatbekovuson57-cmd/sentry-dba-incident-agent",
+      "description": "Partner AI Database Incident Investigator with Sentry Agent Tracing (v3 resilient batching, -47% token overhead, 503 fallback)."
     }
   }
 }
