@@ -232,6 +232,8 @@ Execution Time: 3415.10 ms</textarea>
       document.getElementById('afterBar').style.width = '5%';
       document.getElementById('sqlOut').textContent = '-- SAFE MASKED QUERY\nSELECT id, CONCAT(LEFT(email,2), \'***@***\') AS email_masked, \'***-***\' AS phone_masked FROM users LIMIT 500;';
       document.getElementById('hitlCheck').checked = true; togglePatch();
+      document.getElementById('hitlCheck').checked = true;:
+      document.getElementById('shaOut').textContent = 'sha256:9f84c2e17b04d3a8f19c6e2b4d8a105c7e3f9a2b6d4c8e1f0a3b5c7d9e2f4a6b';
       if (currentMode === 'ops') speakShort('Privacy shield active. Sensitive user columns masked and attested with SHA-256.');
     }else {
       await runCustomSql();
@@ -281,7 +283,7 @@ Execution Time: 3415.10 ms</textarea>
   async function loadSchema(kind) {
     const pre = document.getElementById('schemaPre');
     if (kind === 'llms') {
-      pre.textContent = '# SQL-Guard Agentic Hub (llms.txt)\n> Zero-backend 2-node federated SQL & Sentry incident mesh.\n- Manifest: ./agent-manifest.json\n- Network: ./sql_guard.network.json\n- Partner: https://github.com';
+      pre.textContent = '# SQL-Guard Agentic Hub (llms.txt)\n> Zero-backend 2-node federated SQL & Sentry incident mesh.\n- Manifest: ./agent-manifest.json\n- Network: ./sql_guard.network.json\n- Partner: https://github.com/kubatbekovuson57-cmd/sentry-dba-incident-agent';
       return;
     }
     const file = kind === 'manifest' ? './agent-manifest.json' : './sql_guard.network.json';
