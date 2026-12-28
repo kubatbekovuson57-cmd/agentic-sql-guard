@@ -38,7 +38,8 @@
   },
   "allowed_peers": [
     "https://worldwideagenticweb.org",
-    "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard"
+    "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard",
+    "https://github.com"
   ],
   "peer_policy": {
     "mode": "open",
