@@ -232,7 +232,6 @@ Execution Time: 3415.10 ms</textarea>
       document.getElementById('afterBar').style.width = '5%';
       document.getElementById('sqlOut').textContent = '-- SAFE MASKED QUERY\nSELECT id, CONCAT(LEFT(email,2), \'***@***\') AS email_masked, \'***-***\' AS phone_masked FROM users LIMIT 500;';
       document.getElementById('hitlCheck').checked = true; togglePatch();
-      document.getElementById('hitlCheck').checked = true;:
       document.getElementById('shaOut').textContent = 'sha256:9f84c2e17b04d3a8f19c6e2b4d8a105c7e3f9a2b6d4c8e1f0a3b5c7d9e2f4a6b';
       if (currentMode === 'ops') speakShort('Privacy shield active. Sensitive user columns masked and attested with SHA-256.');
     }else {
