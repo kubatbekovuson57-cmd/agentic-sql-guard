@@ -39,7 +39,7 @@
   "allowed_peers": [
     "https://worldwideagenticweb.org",
     "https://kubatbekovuson57-cmd.github.io/agentic-sql-guard",
-    "https://github.com"
+    "https://github.com/kubatbekovuson57-cmd/sentry-dba-incident-agent"
   ],
   "peer_policy": {
     "mode": "open",
