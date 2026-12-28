@@ -2,7 +2,7 @@
   "version": "0.3",
   "networks": {
     "sql_security_federated_node": {
-      "url": "https://github.com/kubatbekovuson57-cmd/sentry-dba-incident-agent",
+      "url": "https://kubatbekovuson57-cmd.githab.io/agentic-sql-guard",
       "description": "Federated PII compliance & SHA-256 receipt attestation node."
     },
     "sentry_incident_investigator": {
